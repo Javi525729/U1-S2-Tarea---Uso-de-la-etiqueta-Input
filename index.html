@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uso de la etiqueta Input - U1 S2 Tarea</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            line-height: 1.6;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 40px;
+        }
+        .input-group {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .descripcion {
+            font-size: 0.95rem;
+            color: #555;
+            margin-top: 10px;
+        }
+        button {
+            padding: 12px 20px;
+            background: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #3498db;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Demostración de todos los tipos de &lt;input&gt; en HTML</h1>
+    <p style="text-align: center; color: #666;">U1 S2 Tarea - Uso de la etiqueta Input</p>
+
+    <h2>1. type="text"</h2>
+    <div class="input-group">
+        <label>Nombre completo:</label>
+        <input type="text" placeholder="Escribe tu nombre">
+        <p class="descripcion"><strong>Descripción:</strong> Campo de texto normal. El más usado para nombres, direcciones, etc.</p>
+    </div>
+
+    <h2>2. type="password"</h2>
+    <div class="input-group">
+        <label>Contraseña:</label>
+        <input type="password" placeholder="Tu contraseña">
+        <p class="descripcion"><strong>Descripción:</strong> Oculta los caracteres. Ideal para contraseñas y datos sensibles.</p>
+    </div>
+
+    <h2>3. type="email"</h2>
+    <div class="input-group">
+        <label>Correo electrónico:</label>
+        <input type="email" placeholder="ejemplo@correo.com">
+        <p class="descripcion"><strong>Descripción:</strong> Valida automáticamente que sea un formato de email correcto.</p>
+    </div>
+
+    <h2>4. type="number"</h2>
+    <div class="input-group">
+        <label>Edad:</label>
+        <input type="number" min="1" max="120" value="25">
+        <p class="descripcion"><strong>Descripción:</strong> Solo permite números. Tiene flechas para subir y bajar.</p>
+    </div>
+
+    <h2>5. type="date"</h2>
+    <div class="input-group">
+        <label>Fecha de nacimiento:</label>
+        <input type="date">
+        <p class="descripcion"><strong>Descripción:</strong> Muestra un calendario para elegir la fecha.</p>
+    </div>
+
+    <h2>6. type="checkbox"</h2>
+    <div class="input-group">
+        <label>
+            <input type="checkbox" checked> Acepto los términos y condiciones
+        </label>
+        <p class="descripcion"><strong>Descripción:</strong> Permite seleccionar varias opciones.</p>
+    </div>
+
+    <h2>7. type="radio"</h2>
+    <div class="input-group">
+        <label>Género:</label>
+        <input type="radio" name="genero" value="masculino"> Masculino<br>
+        <input type="radio" name="genero" value="femenino"> Femenino<br>
+        <input type="radio" name="genero" value="otro"> Otro
+        <p class="descripcion"><strong>Descripción:</strong> Solo permite seleccionar una opción del grupo.</p>
+    </div>
+
+    <h2>8. type="file"</h2>
+    <div class="input-group">
+        <label>Subir archivo:</label>
+        <input type="file">
+        <p class="descripcion"><strong>Descripción:</strong> Permite al usuario seleccionar un archivo de su computadora.</p>
+    </div>
+
+    <h2>9. type="range" (Deslizador)</h2>
+    <div class="input-group">
+        <label>Volumen: <span id="valor">50</span></label>
+        <input type="range" min="0" max="100" value="50" oninput="document.getElementById('valor').innerText = this.value">
+        <p class="descripcion"><strong>Descripción:</strong> Barra deslizante para elegir un valor entre un rango.</p>
+    </div>
+
+    <h2>10. type="color"</h2>
+    <div class="input-group">
+        <label>Elige un color:</label>
+        <input type="color" value="#3498db">
+        <p class="descripcion"><strong>Descripción:</strong> Selector de color del sistema.</p>
+    </div>
+
+    <h2>11. type="submit" y type="reset"</h2>
+    <div class="input-group">
+        <form onsubmit="event.preventDefault(); alert('Formulario enviado correctamente');">
+            <input type="submit" value="Enviar formulario">
+            <input type="reset" value="Limpiar formulario" style="background: #e74c3c; margin-left: 10px;">
+        </form>
+        <p class="descripcion"><strong>Descripción:</strong> Submit envía el formulario. Reset limpia todos los campos.</p>
+    </div>
+
+    <h2>Formulario completo de ejemplo</h2>
+    <div class="input-group">
+        <form onsubmit="event.preventDefault(); alert('¡Datos enviados! (Demo)');">
+            <label>Nombre:</label>
+            <input type="text" required><br><br>
+            
+            <label>Email:</label>
+            <input type="email" required><br><br>
+            
+            <label>Edad:</label>
+            <input type="number" min="16"><br><br>
+            
+            <label>Fecha:</label>
+            <input type="date"><br><br>
+            
+            <input type="submit" value="Enviar">
+        </form>
+    </div>
+
+    <p style="text-align: center; margin-top: 50px; color: #777;">
+        Página desarrollada para la actividad de HTML<br>
+        Todos los tipos principales de &lt;input&gt; incluidos
+    </p>
+
+</body>
+</html>
